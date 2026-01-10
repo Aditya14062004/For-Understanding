@@ -2,6 +2,13 @@ const User = require("../models/User");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
+const authCookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+};
+
 // SIGNUP
 exports.signup = async (req, res) => {
   try {
@@ -84,15 +91,15 @@ exports.login = async (req, res) => {
       { expiresIn: "7d" }
     );
 
+    res.cookie("token", token, authCookieOptions);
+
     // 5️⃣ Send response (never send password)
     res.status(200).json({
-      token,
+      success: true,
       user: {
-        id: user._id,
-        email: user.email,
+        message: "Login successful"
       },
     });
-
   } catch (error) {
     console.error("Login Error:", error);
 

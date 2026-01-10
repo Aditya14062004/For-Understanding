@@ -1,0 +1,56 @@
+.donation-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6f8;
+}
+
+.donation-form {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.donation-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.donation-form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.donation-form input:focus {
+  outline: none;
+  border-color: #16a34a;
+}
+
+.donation-form button {
+  width: 100%;
+  padding: 10px;
+  background: #16a34a;
+  color: white;
+  font-size: 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.donation-form button:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.donation-form button:disabled {
+  background: #86efac;
+  cursor: not-allowed;
+}
